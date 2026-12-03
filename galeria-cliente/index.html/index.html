@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tu galería | ZOOX Pet Studio</title>
+<link rel="icon" href="/favicon.png">
+<style>
+@font-face{font-family:'Campton';src:url('/assets/webfonts/CamptonBook.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:'Campton';src:url('/assets/webfonts/CamptonMedium.woff') format('woff');font-weight:500;font-display:swap}
+@font-face{font-family:'Campton';src:url('/assets/webfonts/CamptonBold.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:'Campton';src:url('/assets/webfonts/CamptonExtraBold.woff') format('woff');font-weight:800;font-display:swap}
+:root{--n:#0a0a0a;--n2:#101010;--lima:#D0FF28;--gris:#E5E5E5;--tenue:#8d8d8d}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--n);color:var(--gris);font-family:'Campton',system-ui,-apple-system,sans-serif;font-weight:400;line-height:1.5;min-height:100vh}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--lima);outline-offset:3px}
+
+.centro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.5rem}
+.logo{width:56px;height:56px;margin-bottom:2rem}
+h1{font-weight:700;font-size:clamp(2rem,5vw,3.4rem);line-height:1.15;letter-spacing:normal;color:#fff}
+.centro p{max-width:30rem;margin-top:1rem;color:var(--gris)}
+#nombre{font-weight:800;font-size:clamp(3.2rem,15vw,9rem);line-height:1;color:var(--lima);overflow-wrap:anywhere}
+#portada .sub{color:var(--tenue);margin:0 0 1rem}
+input{margin-top:1.8rem;width:min(100%,20rem);padding:.95rem 1.2rem;border-radius:999px;border:1px solid #333;background:var(--n2);color:#fff;font:inherit;text-align:center}
+input:focus{border-color:var(--lima);outline:none}
+.err{color:#ff8a7a;min-height:1.5em}
+
+.btn{display:inline-block;margin-top:1.4rem;padding:.9rem 1.8rem;border-radius:999px;border:1px solid var(--lima);background:var(--lima);color:var(--n);font-weight:700;text-decoration:none;transition:box-shadow .2s,background .2s}
+.btn:hover{box-shadow:0 0 22px rgba(208,255,40,.45)}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--lima)}
+.btn.ghost:hover{background:rgba(208,255,40,.08)}
+
+.top{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.2rem;position:sticky;top:0;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);z-index:5}
+.top img{width:36px;height:36px;display:block}
+.top strong{font-weight:700;color:#fff}
+#grid{columns:3;column-gap:10px;padding:10px 10px 7rem}
+figure{position:relative;break-inside:avoid;margin-bottom:10px;border-radius:6px;overflow:hidden;background:var(--n2)}
+figure img{display:block;width:100%;cursor:zoom-in;min-height:120px}
+.fav{position:absolute;top:10px;right:10px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(10,10,10,.6);color:#fff;font-size:1.25rem;line-height:1;display:grid;place-items:center}
+.fav.on{background:var(--lima);border-color:var(--lima);color:var(--n)}
+
+.barra{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.8rem 1.2rem calc(.8rem + env(safe-area-inset-bottom,0px));background:var(--n2);border-top:1px solid #262626;z-index:6}
+.barra span{font-weight:700;color:#fff}
+.barra .btn{margin:0;padding:.7rem 1.4rem}
+.barra div{display:flex;gap:.6rem;flex-wrap:wrap}
+
+#lb{position:fixed;inset:0;z-index:20;background:rgba(10,10,10,.97);display:flex;align-items:center;justify-content:center}
+#lbimg{max-width:100%;max-height:calc(100vh - 9rem);object-fit:contain;margin-bottom:5rem}
+#lb button.nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid #333;background:rgba(16,16,16,.8);color:#fff;font-size:1.6rem;line-height:1}
+#ant{left:12px}#sig{right:12px}
+#cerrar{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid #333;background:rgba(16,16,16,.8);color:#fff;font-size:1.1rem}
+#lbacc{position:absolute;left:0;right:0;bottom:0;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px))}
+#lbacc .btn{margin:0;padding:.7rem 1.3rem}
+
+#aviso{position:fixed;left:50%;bottom:6.5rem;transform:translate(-50%,20px);max-width:calc(100% - 2rem);padding:.8rem 1.2rem;border-radius:12px;background:#fff;color:var(--n);font-weight:500;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:30;text-align:center}
+#aviso.on{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:900px){#grid{columns:2}}
+@media(max-width:480px){#grid{column-gap:6px;padding:6px 6px 8rem}figure{margin-bottom:6px}#lb button.nav{display:none}.barra{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="login" class="centro">
+  <img class="logo" src="/favicon.png" alt="ZOOX Pet Studio">
+  <h1>Tu galería de fotos</h1>
+  <p>Escribe la contraseña que te enviamos por WhatsApp.</p>
+  <input id="clave" type="password" placeholder="Contraseña" autocomplete="off" aria-label="Contraseña">
+  <p id="err" class="err" role="alert"></p>
+  <button id="entrar" class="btn">Entrar</button>
+</section>
+
+<section id="portada" class="centro" hidden>
+  <img class="logo" src="/favicon.png" alt="ZOOX Pet Studio">
+  <p class="sub">Tu sesión ZOOX Studio</p>
+  <h1 id="nombre"></h1>
+  <p id="intro"></p>
+  <button id="ver" class="btn">Ver galería</button>
+</section>
+
+<main id="galeria" hidden>
+  <header class="top">
+    <a href="/" aria-label="Ir al inicio de ZOOX"><img src="/favicon.png" alt="ZOOX"></a>
+    <strong id="titulo"></strong>
+  </header>
+  <div id="grid"></div>
+  <div id="barra" class="barra"></div>
+</main>
+
+<div id="lb" hidden>
+  <button id="cerrar" aria-label="Cerrar">&#10005;</button>
+  <button id="ant" class="nav" aria-label="Foto anterior">&#8249;</button>
+  <img id="lbimg" alt="">
+  <button id="sig" class="nav" aria-label="Foto siguiente">&#8250;</button>
+  <div id="lbacc"></div>
+</div>
+<div id="aviso" role="status"></div>
+
+<script>
+(()=>{
+const WA="51977325372",S=(new URLSearchParams(location.search).get("s")||"").toLowerCase();
+const $=i=>document.getElementById(i);
+let K="",D=null,favs=[],idx=0,tt;
+const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
+const src=(f,d)=>"/api/foto?s="+S+"&k="+encodeURIComponent(K)+"&f="+encodeURIComponent(f)+(d?"&d=1":"");
+const nom=f=>f.replace(/\.[^.]+$/,"");
+const ver=id=>["login","portada","galeria"].forEach(x=>$(x).hidden=x!==id);
+const aviso=t=>{const e=$("aviso");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),3800)};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e};
+const lnk=(c,x,h)=>{const a=el("a",c,x);a.href=h;a.target="_blank";a.rel="noopener";return a};
+const api=async(p,b)=>{try{const r=await fetch(p,{method:"POST",body:JSON.stringify(b)});return{ok:r.ok,status:r.status,data:await r.json().catch(()=>({}))}}catch(e){return{ok:false,status:0,data:{}}}};
+
+async function entrar(clave,auto){
+  const r=await api("/api/login",{s:S,clave});
+  if(!r.ok){
+    sessionStorage.removeItem("zg"+S);
+    if(!auto)$("err").textContent=r.status===0?"Sin conexión. Inténtalo de nuevo.":"La contraseña no coincide. Revísala e inténtalo otra vez.";
+    return;
+  }
+  K=clave;D=r.data;sessionStorage.setItem("zg"+S,clave);
+  const f=await api("/api/fav",{s:S,clave:K});favs=f.data.favoritas||[];
+  $("nombre").textContent=D.mascota;
+  $("titulo").textContent=D.mascota;
+  $("intro").textContent=D.fase==="entrega"
+    ?"Tus fotos editadas ya están listas. Descárgalas cuando quieras."
+    :"Elige hasta "+D.paquete+" fotos favoritas. Esas pasarán a la edición creativa.";
+  ver("portada");
+}
+
+function pintar(){
+  const g=$("grid");g.textContent="";
+  D.fotos.forEach((f,i)=>{
+    const c=el("figure");
+    const im=el("img");im.loading="lazy";im.alt=D.mascota+", foto "+(i+1);im.src=src(f);im.onclick=()=>abrir(i);
+    c.append(im);
+    if(D.fase==="seleccion"){
+      const b=el("button","fav");b.dataset.f=f;b.setAttribute("aria-label","Marcar como favorita");
+      b.onclick=e=>{e.stopPropagation();marcar(f)};
+      c.append(b);
+    }
+    g.append(c);
+  });
+  actualizar();
+}
+
+function barra(){
+  const b=$("barra");b.textContent="";
+  if(D.fase==="seleccion"){
+    b.append(el("span","","\u2665\uFE0E "+favs.length+" de "+D.paquete+" favoritas"));
+    b.append(lnk("btn","Enviar mi selección",wa("Hola ZOOX, soy el dueño de "+D.mascota+". Esta es mi selección ("+favs.length+" de "+D.paquete+"): "+(favs.map(nom).join(", ")||"aún sin elegir")+".")));
+  }else{
+    b.append(el("span","",D.fotos.length+" fotos listas"));
+    const w=el("div");
+    const d=el("button","btn","Descargar todas");d.onclick=todas;
+    w.append(d,lnk("btn ghost","Pedir impresión o arte",wa("Hola ZOOX, soy el dueño de "+D.mascota+". Quiero cotizar una impresión o un arte con mis fotos.")));
+    b.append(w);
+  }
+}
+
+function actualizar(){
+  document.querySelectorAll(".fav").forEach(b=>{
+    const on=favs.includes(b.dataset.f);
+    b.classList.toggle("on",on);b.textContent=on?"\u2665\uFE0E":"\u2661\uFE0E";b.setAttribute("aria-pressed",on);
+  });
+  barra();
+  if(!$("lb").hidden)mostrar();
+}
+
+async function marcar(f){
+  const on=!favs.includes(f);
+  const r=await api("/api/fav",{s:S,clave:K,f,on});
+  if(r.status===409){aviso("Ya elegiste tus "+D.paquete+" fotos. Quita una o pide una foto extra.");return}
+  if(!r.ok){aviso(r.data.error||"No se pudo guardar. Inténtalo de nuevo.");return}
+  favs=r.data.favoritas;actualizar();
+}
+
+async function todas(){
+  aviso("Si tu navegador pregunta, permite las descargas múltiples.");
+  for(const f of D.fotos){
+    const a=el("a");a.href=src(f,1);a.download=f;document.body.append(a);a.click();a.remove();
+    await new Promise(r=>setTimeout(r,800));
+  }
+}
+
+function mostrar(){
+  const f=D.fotos[idx],s=src(f);
+  if($("lbimg").getAttribute("src")!==s)$("lbimg").src=s;
+  const a=$("lbacc");a.textContent="";
+  if(D.fase==="seleccion"){
+    const on=favs.includes(f);
+    const b=el("button","btn",on?"Quitar de favoritas":"Elegir como favorita");b.onclick=()=>marcar(f);
+    a.append(b,lnk("btn ghost","Pedir como foto extra (S/25)",wa("Hola ZOOX, soy el dueño de "+D.mascota+". Quiero la foto "+nom(f)+" como foto extra con edición creativa (S/25).")));
+  }else{
+    a.append(lnk("btn","Descargar",src(f,1)));
+  }
+}
+function abrir(i){idx=i;mostrar();$("lb").hidden=false;document.body.style.overflow="hidden"}
+function cerrar(){$("lb").hidden=true;document.body.style.overflow=""}
+const mover=d=>{idx=(idx+d+D.fotos.length)%D.fotos.length;mostrar()};
+
+$("entrar").onclick=()=>entrar($("clave").value.trim(),false);
+$("clave").onkeydown=e=>{if(e.key==="Enter")$("entrar").click()};
+$("ver").onclick=()=>{ver("galeria");pintar();window.scrollTo(0,0)};
+$("cerrar").onclick=cerrar;
+$("ant").onclick=()=>mover(-1);
+$("sig").onclick=()=>mover(1);
+document.addEventListener("keydown",e=>{
+  if($("lb").hidden)return;
+  if(e.key==="Escape")cerrar();
+  if(e.key==="ArrowLeft")mover(-1);
+  if(e.key==="ArrowRight")mover(1);
+});
+let x0=null;
+$("lb").addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+$("lb").addEventListener("touchend",e=>{
+  if(x0===null)return;
+  const dx=e.changedTouches[0].clientX-x0;x0=null;
+  if(Math.abs(dx)>50)mover(dx<0?1:-1);
+});
+
+if(!/^[a-z0-9-]{4,40}$/.test(S)){
+  $("err").textContent="Este enlace no es válido. Escríbenos por WhatsApp y te enviamos uno nuevo.";
+  $("entrar").disabled=true;$("clave").disabled=true;
+}else{
+  const g=sessionStorage.getItem("zg"+S);
+  if(g)entrar(g,true);
+}
+})();
+</script>
+</body>
+</html>
