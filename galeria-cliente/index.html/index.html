@@ -77,6 +77,7 @@ figure::after,#lbwrap::after{content:"";position:absolute;inset:0;background:url
   <img class="logo" src="/favicon.png" alt="ZOOX Pet Studio">
   <h1>Tu galería de fotos</h1>
   <p>Escribe la contraseña que te enviamos por WhatsApp.</p>
+  <input id="codigo" type="text" placeholder="Código de tu galería" autocomplete="off" aria-label="Código de tu galería" hidden>
   <input id="clave" type="password" placeholder="Contraseña" autocomplete="off" aria-label="Contraseña">
   <p id="err" class="err" role="alert"></p>
   <button id="entrar" class="btn">Entrar</button>
@@ -110,7 +111,7 @@ figure::after,#lbwrap::after{content:"";position:absolute;inset:0;background:url
 
 <script>
 (()=>{
-const WA="51977325372",S=(new URLSearchParams(location.search).get("s")||"").toLowerCase();
+const WA="51977325372",SU=(new URLSearchParams(location.search).get("s")||"").toLowerCase();let S=SU;
 const $=i=>document.getElementById(i);
 let K="",D=null,favs=[],idx=0,tt;
 const wa=t=>"https://wa.me/"+WA+"?text="+encodeURIComponent(t);
@@ -212,7 +213,7 @@ function abrir(i){idx=i;mostrar();$("lb").hidden=false;document.body.style.overf
 function cerrar(){$("lb").hidden=true;document.body.style.overflow=""}
 const mover=d=>{idx=(idx+d+D.fotos.length)%D.fotos.length;mostrar()};
 
-$("entrar").onclick=()=>entrar($("clave").value.trim(),false);
+$("entrar").onclick=()=>{if(!SU){const c=$("codigo").value.trim().toLowerCase();if(!/^[a-z0-9-]{4,40}$/.test(c)){$("err").textContent="Escribe el código de tu galería.";return}S=c}entrar($("clave").value.trim(),false)};
 $("clave").onkeydown=e=>{if(e.key==="Enter")$("entrar").click()};
 $("ver").onclick=()=>{ver("galeria");pintar();window.scrollTo(0,0)};
 $("cerrar").onclick=cerrar;
@@ -233,7 +234,7 @@ $("lb").addEventListener("touchend",e=>{
 });
 document.addEventListener("contextmenu",e=>{if(e.target.tagName==="IMG")e.preventDefault()});
 document.addEventListener("dragstart",e=>{if(e.target.tagName==="IMG")e.preventDefault()});
-if(!/^[a-z0-9-]{4,40}$/.test(S)){
+if(!SU){$("codigo").hidden=false}else if(!/^[a-z0-9-]{4,40}$/.test(SU)){
   $("err").textContent="Este enlace no es válido. Escríbenos por WhatsApp y te enviamos uno nuevo.";
   $("entrar").disabled=true;$("clave").disabled=true;
 }else{
