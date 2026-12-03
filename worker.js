@@ -52,6 +52,10 @@ export default {
       }
       return json({ favoritas: favs, paquete: ses.paquete });
     }
+        if (url.pathname === "/galeria-cliente" || url.pathname === "/galeria-cliente/") {
+      url.pathname = "/galeria-cliente/index.html";
+      return env.ASSETS.fetch(new Request(url, request));
+    }
     return env.ASSETS.fetch(request);
   }
 };
