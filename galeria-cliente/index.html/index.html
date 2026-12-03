@@ -38,7 +38,7 @@ input:focus{border-color:var(--lima);outline:none}
 .btn.ghost:hover{background:rgba(208,255,40,.08)}
 
 .top{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.2rem;position:sticky;top:0;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);z-index:5}
-.top img{width:36px;height:36px;display:block}
+.top img{height:34px;width:auto;display:block}
 .top strong{font-weight:700;color:#fff}
 #grid{columns:3;column-gap:10px;padding:10px 10px 7rem}
 figure{position:relative;break-inside:avoid;margin-bottom:10px;border-radius:6px;overflow:hidden;background:var(--n2)}
@@ -52,7 +52,7 @@ figure img{display:block;width:100%;cursor:zoom-in;min-height:120px}
 .barra div{display:flex;gap:.6rem;flex-wrap:wrap}
 
 #lb{position:fixed;inset:0;z-index:20;background:rgba(10,10,10,.97);display:flex;align-items:center;justify-content:center}
-#lbimg{max-width:100%;max-height:calc(100vh - 9rem);object-fit:contain;margin-bottom:5rem}
+#lbimg{max-width:100%;max-height:calc(100vh - 9rem);object-fit:contain}
 #lb button.nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid #333;background:rgba(16,16,16,.8);color:#fff;font-size:1.6rem;line-height:1}
 #ant{left:12px}#sig{right:12px}
 #cerrar{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1px solid #333;background:rgba(16,16,16,.8);color:#fff;font-size:1.1rem}
@@ -65,6 +65,10 @@ figure img{display:block;width:100%;cursor:zoom-in;min-height:120px}
 @media(max-width:900px){#grid{columns:2}}
 @media(max-width:480px){#grid{column-gap:6px;padding:6px 6px 8rem}figure{margin-bottom:6px}#lb button.nav{display:none}.barra{justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+figure img,#lbimg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+#lbwrap{position:relative;margin-bottom:5rem;line-height:0}
+figure::after,#lbwrap::after{content:"";position:absolute;inset:0;background:url('/assets/img/logo-zoox.png') center/45% auto no-repeat;opacity:.35;pointer-events:none;display:none}
+#grid.marca figure::after,#lbwrap.marca::after{display:block}
 </style>
 </head>
 <body>
@@ -88,7 +92,7 @@ figure img{display:block;width:100%;cursor:zoom-in;min-height:120px}
 
 <main id="galeria" hidden>
   <header class="top">
-    <a href="/" aria-label="Ir al inicio de ZOOX"><img src="/favicon.png" alt="ZOOX"></a>
+    <a href="/" aria-label="Ir al inicio de ZOOX"><img src="/assets/img/logo-zoox.png" alt="ZOOX"></a>
     <strong id="titulo"></strong>
   </header>
   <div id="grid"></div>
@@ -98,7 +102,7 @@ figure img{display:block;width:100%;cursor:zoom-in;min-height:120px}
 <div id="lb" hidden>
   <button id="cerrar" aria-label="Cerrar">&#10005;</button>
   <button id="ant" class="nav" aria-label="Foto anterior">&#8249;</button>
-  <img id="lbimg" alt="">
+  <div id="lbwrap"><img id="lbimg" alt=""></div>
   <button id="sig" class="nav" aria-label="Foto siguiente">&#8250;</button>
   <div id="lbacc"></div>
 </div>
@@ -137,6 +141,7 @@ async function entrar(clave,auto){
 
 function pintar(){
   const g=$("grid");g.textContent="";
+  g.classList.toggle("marca",D.fase==="seleccion");
   D.fotos.forEach((f,i)=>{
     const c=el("figure");
     const im=el("img");im.loading="lazy";im.alt=D.mascota+", foto "+(i+1);im.src=src(f);im.onclick=()=>abrir(i);
@@ -192,6 +197,7 @@ async function todas(){
 
 function mostrar(){
   const f=D.fotos[idx],s=src(f);
+  $("lbwrap").classList.toggle("marca",D.fase==="seleccion");
   if($("lbimg").getAttribute("src")!==s)$("lbimg").src=s;
   const a=$("lbacc");a.textContent="";
   if(D.fase==="seleccion"){
@@ -225,7 +231,8 @@ $("lb").addEventListener("touchend",e=>{
   const dx=e.changedTouches[0].clientX-x0;x0=null;
   if(Math.abs(dx)>50)mover(dx<0?1:-1);
 });
-
+document.addEventListener("contextmenu",e=>{if(e.target.tagName==="IMG")e.preventDefault()});
+document.addEventListener("dragstart",e=>{if(e.target.tagName==="IMG")e.preventDefault()});
 if(!/^[a-z0-9-]{4,40}$/.test(S)){
   $("err").textContent="Este enlace no es válido. Escríbenos por WhatsApp y te enviamos uno nuevo.";
   $("entrar").disabled=true;$("clave").disabled=true;
