@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Tu galería | ZOOX Pet Studio</title>
+<title>Tu galería personal | ZOOX Pet Studio</title>
+<meta property="og:title" content="Tu galería personal | ZOOX Pet Studio">
+<meta property="og:image" content="https://zooxpetstudio.com/og-zoox.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.png">
 <style>
 @font-face{font-family:'Campton';src:url('/assets/webfonts/CamptonBook.woff') format('woff');font-weight:400;font-display:swap}
@@ -194,7 +197,7 @@ function mostrar(){
   if(D.fase==="seleccion"){
     const on=favs.includes(f);
     const b=el("button","btn",on?"Quitar de favoritas":"Elegir como favorita");b.onclick=()=>marcar(f);
-    a.append(b,lnk("btn ghost","Pedir como foto extra (S/25)",wa("Hola ZOOX, soy el dueño de "+D.mascota+". Quiero la foto "+nom(f)+" como foto extra con edición creativa (S/25).")));
+    a.append(b,lnk("btn ghost","Pedir como foto extra (S/15)",wa("Hola ZOOX, soy el dueño de "+D.mascota+". Quiero la foto "+nom(f)+" como foto extra con edición creativa (S/15).")));
   }else{
     a.append(lnk("btn","Descargar",src(f,1)));
   }
