@@ -67,7 +67,7 @@ figure img{display:block;width:100%;cursor:zoom-in;min-height:120px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 figure img,#lbimg{-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 #lbwrap{position:relative;margin-bottom:5rem;line-height:0}
-figure::after,#lbwrap::after{content:"";position:absolute;inset:0;background:url('/assets/img/logo-zoox.png') center/45% auto no-repeat;opacity:.35;pointer-events:none;display:none}
+figure::after,#lbwrap::after{content:"";position:absolute;inset:0;background:url('/assets/img/logo-zoox.png') center/45% auto no-repeat;opacity:.35;filter:brightness(0) invert(1);pointer-events:none;display:none}
 #grid.marca figure::after,#lbwrap.marca::after{display:block}
 </style>
 </head>
