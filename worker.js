@@ -18,7 +18,20 @@ export default {
       const fotos = lista.objects.map(o => o.key.split("/").pop());
       return json({ mascota: ses.mascota, paquete: ses.paquete, fase: ses.fase, fotos });
     }
-
+    if (url.pathname === "/api/foto") {
+      const s = url.searchParams.get("s") || "";
+      const clave = url.searchParams.get("k") || "";
+      const f = url.searchParams.get("f") || "";
+      if (!/^[a-z0-9-]{4,40}$/.test(s) || !/^[\w.-]+$/.test(f)) return new Response("No", { status: 400 });
+      const raw = await env.FAVORITAS.get("sesion:" + s);
+      const ses = raw && JSON.parse(raw);
+      if (!ses || ses.clave !== clave) return new Response("No", { status: 401 });
+      const obj = await env.FOTOS.get(`${s}/${ses.fase}/${f}`);
+      if (!obj) return new Response("No existe", { status: 404 });
+      const h = new Headers({ "Content-Type": obj.httpMetadata?.contentType || "image/jpeg", "Cache-Control": "private, max-age=3600" });
+      if (url.searchParams.get("d") === "1" && ses.fase === "entrega") h.set("Content-Disposition", `attachment; filename="${f}"`);
+      return new Response(obj.body, { headers: h });
+    }
     return env.ASSETS.fetch(request);
   }
 };
