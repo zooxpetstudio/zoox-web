@@ -15,7 +15,7 @@ export default {
       const ses = raw && JSON.parse(raw);
       if (!ses || ses.clave !== clave) return json({ error: "Datos incorrectos" }, 401);
       const lista = await env.FOTOS.list({ prefix: `${s}/${ses.fase}/` });
-      const fotos = lista.objects.map(o => o.key.split("/").pop());
+      const fotos = lista.objects.map(o => o.key.split("/").pop()).filter(n => /^[\w.-]+$/.test(n));
       return json({ mascota: ses.mascota, paquete: ses.paquete, fase: ses.fase, fotos });
     }
     if (url.pathname === "/api/foto") {
