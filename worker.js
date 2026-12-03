@@ -32,6 +32,26 @@ export default {
       if (url.searchParams.get("d") === "1" && ses.fase === "entrega") h.set("Content-Disposition", `attachment; filename="${f}"`);
       return new Response(obj.body, { headers: h });
     }
+        if (url.pathname === "/api/fav" && request.method === "POST") {
+      const { s, clave, f, on } = await request.json().catch(() => ({}));
+      if (!/^[a-z0-9-]{4,40}$/.test(s || "")) return json({ error: "No" }, 401);
+      const raw = await env.FAVORITAS.get("sesion:" + s);
+      const ses = raw && JSON.parse(raw);
+      if (!ses || ses.clave !== clave) return json({ error: "No" }, 401);
+      const key = "fav:" + s;
+      let favs = JSON.parse((await env.FAVORITAS.get(key)) || "[]");
+      if (f !== undefined) {
+        if (ses.fase !== "seleccion") return json({ error: "Selección cerrada" }, 403);
+        if (!/^[\w.-]+$/.test(f) || !(await env.FOTOS.head(`${s}/seleccion/${f}`))) return json({ error: "Foto inválida" }, 400);
+        favs = favs.filter(x => x !== f);
+        if (on) {
+          if (favs.length >= ses.paquete) return json({ error: "limite", favoritas: favs }, 409);
+          favs.push(f);
+        }
+        await env.FAVORITAS.put(key, JSON.stringify(favs));
+      }
+      return json({ favoritas: favs, paquete: ses.paquete });
+    }
     return env.ASSETS.fetch(request);
   }
 };
