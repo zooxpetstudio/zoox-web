@@ -22,7 +22,7 @@ button{font:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--lima);outline-offset:3px}
 
 .centro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem 1.5rem}
-.logo{width:56px;height:56px;margin-bottom:2rem}
+.logo{width:min(220px,60vw);height:auto;margin-bottom:2rem}
 h1{font-weight:700;font-size:clamp(2rem,5vw,3.4rem);line-height:1.15;letter-spacing:normal;color:#fff}
 .centro p{max-width:30rem;margin-top:1rem;color:var(--gris)}
 #nombre{font-weight:800;font-size:clamp(3.2rem,15vw,9rem);line-height:1;color:var(--lima);overflow-wrap:anywhere}
@@ -74,7 +74,7 @@ figure::after,#lbwrap::after{content:"";position:absolute;inset:0;background:url
 <body>
 
 <section id="login" class="centro">
-  <img class="logo" src="/favicon.png" alt="ZOOX Pet Studio">
+  <img class="logo" src="/assets/img/logo-zoox.png" alt="ZOOX Pet Studio">
   <h1>Galería Privada</h1>
   <p>Gracias por ser cliente de ZOOX. Escribe la contraseña que te enviamos por WhatsApp.</p>
   <input id="codigo" type="text" placeholder="Código de tu galería" autocomplete="off" aria-label="Código de tu galería" hidden>
@@ -84,7 +84,7 @@ figure::after,#lbwrap::after{content:"";position:absolute;inset:0;background:url
 </section>
 
 <section id="portada" class="centro" hidden>
-  <img class="logo" src="/favicon.png" alt="ZOOX Pet Studio">
+  <img class="logo" src="/assets/img/logo-zoox.png" alt="ZOOX Pet Studio">
   <p class="sub">Tu sesión ZOOX Studio</p>
   <h1 id="nombre"></h1>
   <p id="intro"></p>
