@@ -61,7 +61,7 @@ export default {
         content: String(m.content || "").slice(0, 500)
       }));
       try {
-        const r = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+        const r = await env.AI.run("@cf/meta/llama-3.1-8b-instruct-fast", {
           messages: [{ role: "system", content: SYSTEM_PROMPT }, ...hist],
           max_tokens: 300
         });
