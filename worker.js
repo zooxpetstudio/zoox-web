@@ -1,3 +1,4 @@
+import { SYSTEM_PROMPT } from "./chatbot-prompt.js";
 const json = (d, status = 200) =>
   new Response(JSON.stringify(d), {
     status,
@@ -51,6 +52,23 @@ export default {
         await env.FAVORITAS.put(key, JSON.stringify(favs));
       }
       return json({ favoritas: favs, paquete: ses.paquete });
+    }
+        if (url.pathname === "/api/chat" && request.method === "POST") {
+      const { mensajes } = await request.json().catch(() => ({}));
+      if (!Array.isArray(mensajes) || !mensajes.length) return json({ error: "No" }, 400);
+      const hist = mensajes.slice(-6).map(m => ({
+        role: m.role === "assistant" ? "assistant" : "user",
+        content: String(m.content || "").slice(0, 500)
+      }));
+      try {
+        const r = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+          messages: [{ role: "system", content: SYSTEM_PROMPT }, ...hist],
+          max_tokens: 300
+        });
+        return json({ respuesta: r.response });
+      } catch (e) {
+        return json({ fallback: true }, 503);
+      }
     }
         if (url.pathname === "/galeria-cliente" || url.pathname === "/galeria-cliente/") {
       url.pathname = "/galeria-cliente/index.html";
