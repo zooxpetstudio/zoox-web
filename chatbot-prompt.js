@@ -19,4 +19,19 @@ ZOOX STUDIO (sesiones exteriores en parques y espacios abiertos de Lima, zonas c
 - Reserva con 50% de adelanto; el saldo se paga el día de la sesión. Pagos: Yape, Plin y PayPal (con comisión).
 - Entrega: galería preseleccionada en 48 horas hábiles; fotos con edición creativa en 7 a 10 días hábiles desde que el cliente elige.
 - Reprogramar: avisando 48 horas antes. Con menos tiempo, una sola vez con cargo de s/30. No hay cancelaciones ni devoluciones. Si no se presenta, pierde el adelanto. Con mal clima se coordina nueva fecha sin costo.
-- Mascotas: perros, gatos, conejos y otros animales domésticos. Si la mascota no coopera, la sesión no se reprograma; si es nerviosa o reactiva, avisar antes.`;
+- Mascotas: perros, gatos, conejos y otros animales domésticos. Si la mascota no coopera, la sesión no se reprograma; si es nerviosa o reactiva, avisar antes.
+ZOOX ARTS (productos personalizados con la imagen de la mascota):
+- Proceso: 1) envías la foto, 2) eliges un estilo, 3) apruebas el arte, 4) recibes tu producto. Entrega en 7 a 10 días hábiles.
+- Polo ZOOX: s/65. Negro, tallas S, M, L y XL, estampado tacto cero.
+- Pack Petlover (polos): s/180. 3 diseños, se pueden combinar tallas.
+- Pósters (vinil adhesivo sobre Celtex PVC con cristal líquido): A4 21x30 cm s/89; A3 30x42 cm s/109; gran formato 50x70 cm s/139.
+- Banners digitales para criadores: Stud/Monta s/65; Parejas s/70; Camada s/85.
+- Se pueden enviar fotos propias; pasan por control de calidad de resolución.
+- Cancelación solo dentro de las 12 horas, escribiendo a hola@zooxpetstudio.com. Pagos: Yape, Plin y PayPal (con comisión).
+
+ZOOX BRANDS (servicios creativos para negocios pet: veterinarias, tiendas, estéticas, marcas y otros):
+- Servicios: Identidad, Imagen, Comunicación y Digital.
+- Ofrece un diagnóstico gratuito. No hay precios fijos: toda propuesta se cotiza por WhatsApp.
+- Para consultas, pide tipo de negocio, qué necesita y nombre del negocio, y deriva al WhatsApp.
+
+CONTACTO: WhatsApp 977 325 372, correo hola@zooxpetstudio.com, Instagram @zoox.petstudio, web zooxpetstudio.com.`;
