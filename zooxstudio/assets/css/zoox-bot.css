@@ -1,0 +1,18 @@
+/* Zoox Bot - burbuja y ventana de chat */
+#zbot-btn{position:fixed;right:20px;bottom:92px;width:56px;height:56px;border-radius:50%;border:0;background:#D0FF28;color:#0a0a0a;font-size:26px;line-height:1;cursor:pointer;z-index:9998;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .2s}
+#zbot-btn:hover{transform:scale(1.07)}
+#zbot-btn:focus-visible,#zbot-close:focus-visible,.zbot-opt:focus-visible{outline:2px solid #D0FF28;outline-offset:2px}
+#zbot-win{position:fixed;right:20px;bottom:160px;width:340px;max-width:calc(100vw - 40px);height:480px;max-height:calc(100vh - 190px);display:none;flex-direction:column;background:#0a0a0a;color:#fff;border:1px solid rgba(208,255,40,.45);border-radius:18px;overflow:hidden;z-index:9999;font-family:'Cera GR',Arial,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#zbot-win.zbot-open{display:flex}
+.zbot-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:#101010;border-bottom:1px solid rgba(255,255,255,.1)}
+.zbot-title{font-weight:700;font-size:16px;color:#D0FF28}
+#zbot-close{width:30px;height:30px;border-radius:50%;border:1px solid #D0FF28;background:transparent;color:#D0FF28;font-size:16px;cursor:pointer}
+#zbot-msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.zbot-msg{max-width:85%;padding:10px 13px;border-radius:14px;font-size:14px;line-height:1.4;white-space:pre-wrap}
+.zbot-bot{align-self:flex-start;background:#1c1c1c}
+.zbot-user{align-self:flex-end;background:#D0FF28;color:#0a0a0a}
+.zbot-opts{display:flex;flex-direction:column;gap:8px;padding:0 14px 14px}
+.zbot-opt{padding:10px 14px;border-radius:999px;border:1px solid #D0FF28;background:transparent;color:#D0FF28;font:inherit;font-size:14px;text-align:left;cursor:pointer;transition:background .2s,color .2s}
+.zbot-opt:hover{background:#D0FF28;color:#0a0a0a}
+@media (max-width:480px){#zbot-win{right:10px;bottom:150px;max-width:calc(100vw - 20px)}}
+@media (prefers-reduced-motion:reduce){#zbot-btn,.zbot-opt{transition:none}}
