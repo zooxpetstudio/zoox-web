@@ -9,4 +9,14 @@ REGLAS:
 - Nunca confirmes reservas ni pedidos.
 
 INFORMACIÓN:
-(se agrega en el siguiente paso)`;
+ZOOX STUDIO (sesiones exteriores en parques y espacios abiertos de Lima, zonas céntricas; no hay sesiones a domicilio):
+- Petlover: s/220, 45 min, hasta 2 mascotas, 6 fotos con edición creativa. Incluye 10% dto. en todo ZOOX Arts.
+- Entre Patas (el más elegido): s/315, 90 min, hasta 3 mascotas, 9 fotos con edición creativa. Incluye 1 foto impresa 20x30 cm.
+- La Mancha: s/420, 120 min, hasta 4 mascotas, 12 fotos con edición creativa. Incluye 1 polo ZOOX personalizado.
+- Todos incluyen galería preseleccionada de aprox. 50 fotos con calibración de color, descarga en HD y opción de compartir el servicio.
+- Foto extra con edición creativa: s/15 cada una.
+- Servicio compartido: varios dueños dividen el costo; uno solo reserva y paga; cada dueño recibe su galería y las fotos creativas se dividen en partes iguales.
+- Reserva con 50% de adelanto; el saldo se paga el día de la sesión. Pagos: Yape, Plin y PayPal (con comisión).
+- Entrega: galería preseleccionada en 48 horas hábiles; fotos con edición creativa en 7 a 10 días hábiles desde que el cliente elige.
+- Reprogramar: avisando 48 horas antes. Con menos tiempo, una sola vez con cargo de s/30. No hay cancelaciones ni devoluciones. Si no se presenta, pierde el adelanto. Con mal clima se coordina nueva fecha sin costo.
+- Mascotas: perros, gatos, conejos y otros animales domésticos. Si la mascota no coopera, la sesión no se reprograma; si es nerviosa o reactiva, avisar antes.`;
