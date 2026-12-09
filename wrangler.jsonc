@@ -3,6 +3,7 @@
   "main": "worker.js",
 "r2_buckets": [{ "binding": "FOTOS", "bucket_name": "zoox-galerias" }],
 "kv_namespaces": [{ "binding": "FAVORITAS", "id": "06c83dc301a64888a43556003b81c54e" }],
+"ai": { "binding": "AI" },
 "compatibility_date": "2026-01-01",
 "assets": {
 "directory": "./",
