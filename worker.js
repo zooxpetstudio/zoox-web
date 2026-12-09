@@ -67,7 +67,7 @@ export default {
         });
         return json({ respuesta: r.response });
       } catch (e) {
-        return json({ fallback: true }, 503);
+        return json({ fallback: true, error: String(e) }, 503);
       }
     }
         if (url.pathname === "/galeria-cliente" || url.pathname === "/galeria-cliente/") {
