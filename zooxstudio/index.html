@@ -234,7 +234,6 @@ line-height: 1.15;
 			flex: 1 !important;
 		}
 		.featured-badge {
-			align-self: flex-start !important;
 			display: inline-block !important;
 			background: #282C1C !important;
 			color: var(--zoox-lima) !important;
@@ -245,7 +244,8 @@ line-height: 1.15;
 			text-transform: uppercase !important;
 			padding: 4px 12px !important;
 			border-radius: 20px !important;
-			margin-bottom: 0.5em !important;
+			position:absolute; top:14px; right:14px; left:auto; transform:none;
+			white-space: nowrap;
 		}
 		.paso {
 			font-size: 0.65rem !important;
@@ -336,6 +336,7 @@ line-height: 1.15;
 		#paquetes-ext .proceso-card.featured {
 			border: 2px solid var(--zoox-lima-suave) !important;
 			background: #1A1E11 !important;
+			position:relative;
 		}
 		#paquetes-ext .paso {
 			color: var(--zoox-lima) !important;
@@ -345,6 +346,7 @@ line-height: 1.15;
 		}
 		#paquetes-ext .pkg-tagline {
 			color: var(--zoox-gris) !important;
+			min-height: 3em;
 		}
 		#paquetes-ext .pkg-price {
 			color: var(--zoox-blanco) !important;
@@ -427,6 +429,7 @@ line-height: 1.15;
     #three .inner {
         overflow-x: visible !important;
         padding: 0 1em !important;
+	#paquetes-ext .pkg-tagline { min-height: 0 !important; }	
     }
     .pasos-grid-wrapper {
         overflow-x: auto !important;
@@ -1215,17 +1218,17 @@ a:hover .btn-arr{transform:translateX(4px);}
 						<span class="paso">PAQUETE 01</span>
 						<h3>Petlover</h3>
 						<p class="pkg-tagline">"El primer recuerdo especial"</p>
-						<p class="pkg-tiempo">45 min. de sesión</p>
-						<p class="pkg-price"><small>s/</small>220</p>
+						<p class="pkg-tiempo">60 min. de sesión</p>
+						<p class="pkg-price"><small>s/</small>180</p>
 						<ul class="pkg-items">
-							<li>Hasta 2 mascotas.</li>
-							<li>6 fotos con edición creativa.</li>
-							<li>Galería preseleccionada.</li>
-							<li>Descarga de galería en HD.</li>
-							<li><strong>Puedes compartir el servicio.</strong></li>
+							<li>Hasta 1 mascota.</li>
+							<li>4 fotos con edición creativa.</li>
+							<li>20 fotos en galería privada.</li>
+							<li>Descarga de imágenes en HD.</li>
+							<li><strong>Para un solo dueño.</strong></li>
 						</ul>
 						<div class="pkg-footer">
-							<p class="pkg-bonus">🎁 10% dto. en todo ZOOX ARTS</p>
+							<p class="pkg-bonus">🎁 5% dto. en ZOOX ARTS</p>
 						
 						</div>
 					</div>
@@ -1236,20 +1239,20 @@ a:hover .btn-arr{transform:translateX(4px);}
 						<span class="paso">PAQUETE 02</span>
 						<div class="featured-badge">El más elegido</div>
 						<h3>Entre Patas</h3>
-						<p class="pkg-tagline">"Una sesión con su mejor amigo"</p>
+						<p class="pkg-tagline">"La dupla perfecta"</p>
 						<p class="pkg-tiempo">90 min. de sesión</p>
-						<p class="pkg-price"><small>s/</small>315</p>
+						<p class="pkg-price"><small>s/</small>220</p>
 						<ul class="pkg-items">
-							<li>Hasta 3 mascotas.</li>
-							<li>9 fotos con edición creativa.</li>
-							<li>Galería preseleccionada.</li>
-							<li>Descarga de galería en HD.</li>
+							<li>Hasta 2 mascotas.</li>
+							<li>6 fotos con edición creativa.</li>
+							<li>35 fotos en galería privada.</li>
+							<li>Descarga de imágenes en HD.</li>
 							<li><strong>Puedes compartir el servicio.</strong></li>
 							
 							
 						</ul>
 						<div class="pkg-footer">
-							<p class="pkg-bonus">🎁 1 Foto impresa 20x30cm</p>
+							<p class="pkg-bonus">🎁 10% dto. en ZOOX ARTS</p>
 							
 						</div>
 					</div>
@@ -1261,17 +1264,17 @@ a:hover .btn-arr{transform:translateX(4px);}
 						<h3>La Mancha</h3>
 						<p class="pkg-tagline">"La sesión grupal definitiva"</p>
 						<p class="pkg-tiempo">120 min. de sesión</p>
-						<p class="pkg-price"><small>s/</small>420</p>
+						<p class="pkg-price"><small>s/</small>315</p>
 						<ul class="pkg-items">
-							<li>Hasta 4 mascotas.</li>
-							<li>12 fotos con edición creativa.</li>
-							<li>Galería preseleccionada.</li>
-							<li>Descarga de galería en HD.</li>
+							<li>Hasta 3 mascotas.</li>
+							<li>9 fotos con edición creativa.</li>
+							<li>50 fotos en galería privada.</li>
+							<li>Descarga de imágenes en HD.</li>
 							<li><strong>Puedes compartir el servicio.</strong></li>
 							
 						</ul>
 						<div class="pkg-footer">
-							<p class="pkg-bonus">🎁 1 Polo ZOOX personalizado.</p>
+							<p class="pkg-bonus">🎁 1 Foto impresa 20x30cm.</p> 
 							
 						</div>
 					</div>
